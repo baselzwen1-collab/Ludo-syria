@@ -3,468 +3,364 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LUDO SYRIA 🇸🇾</title>
-
 <style>
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  padding:12px;
-  text-align:center;
-  color:white;
-  font-family:Arial,sans-serif;
-  background:radial-gradient(circle at top,#287c55,#09291f 75%);
+ margin:0;min-height:100vh;padding:15px;
+ font-family:Arial,sans-serif;text-align:center;color:white;
+ background:radial-gradient(circle at top,#267b55,#092d20 75%);
 }
-
-h1{
-  color:#ffdf76;
-  font-size:30px;
-  text-shadow:0 3px 8px #0008;
-}
-
-.subtitle{color:#e8f5e9}
-
+h1{margin:8px 0;color:#ffe28a;text-shadow:0 3px 8px #000}
+.subtitle{color:#d9f5e5;margin-bottom:15px}
 .panel{
-  background:linear-gradient(145deg,#ffffff25,#ffffff09);
-  border:1px solid #ffffff30;
-  box-shadow:0 8px 22px #0005;
-  padding:14px;
-  border-radius:18px;
-  margin:12px auto;
-  max-width:500px;
+ max-width:600px;margin:auto;padding:15px;
+ background:#ffffff17;border:1px solid #ffffff35;
+ border-radius:20px;box-shadow:0 8px 25px #0005;
 }
-
-button,select{
-  border:0;
-  border-radius:12px;
-  padding:11px 15px;
-  font-size:15px;
-  font-weight:bold;
-}
-
-button{
-  background:linear-gradient(145deg,#ffe99b,#e9ad28);
-  color:#382300;
-  box-shadow:0 4px 0 #a56a10,0 6px 12px #0005;
-  cursor:pointer;
-  margin:5px;
-}
-
-button:active{transform:translateY(3px)}
-
-button:disabled{
-  opacity:.6;
-  cursor:default;
-}
-
-select{background:white;color:#222}
-
-.board{
-  width:min(94vw,470px);
-  aspect-ratio:1;
-  margin:18px auto;
-  display:grid;
-  grid-template-columns:repeat(15,1fr);
-  grid-template-rows:repeat(15,1fr);
-  gap:2px;
-  background:#173c31;
-  padding:6px;
-  border:4px solid #e5bd59;
-  border-radius:16px;
-  box-shadow:0 0 0 3px #704b1d,0 12px 28px #0009;
-}
-
-.cell{
-  background:#f8f4e8;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  overflow:hidden;
-  border-radius:2px;
-}
-
-.redbg{background:linear-gradient(135deg,#ff7777,#bd1515)}
-.bluebg{background:linear-gradient(135deg,#77caff,#0751ae)}
-.greenbg{background:linear-gradient(135deg,#8aff9b,#07833c)}
-.yellowbg{background:linear-gradient(135deg,#fff18a,#d69b00)}
-
-.center{
-  background:conic-gradient(
-    #e52d27 0deg 90deg,
-    #2477dc 90deg 180deg,
-    #f5c52e 180deg 270deg,
-    #21a65a 270deg 360deg
-  );
-  border:2px solid white;
-}
-
-.safe-cell{
-  background:linear-gradient(145deg,#fff3a0,#e9b928)!important;
-  box-shadow:inset 0 0 0 2px #a87508;
-}
-
-.star-icon{
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:clamp(9px,2.5vw,17px);
-  z-index:0;
-  pointer-events:none;
-  filter:drop-shadow(0 1px 2px #754500);
-}
-
-.token{
-  position:relative;
-  z-index:2;
-  width:88%;
-  height:88%;
-  max-width:23px;
-  max-height:23px;
-  border-radius:50%;
-  border:2px solid white;
-  color:white;
-  font-size:10px;
-  padding:0;
-  margin:0;
-  box-shadow:
-    inset 2px 3px 4px #ffffff80,
-    inset -3px -4px 5px #0005,
-    0 2px 4px #0008;
-}
-
-.red{background:radial-gradient(circle at 30% 25%,#ff9a91,#bd1010 70%)}
-.blue{background:radial-gradient(circle at 30% 25%,#9ce0ff,#06429b 70%)}
-.green{background:radial-gradient(circle at 30% 25%,#a5ffad,#087b35 70%)}
-.yellow{background:radial-gradient(circle at 30% 25%,#fff7a0,#b77b00 70%)}
-
-.movable{
-  outline:3px solid white;
-  animation:blink .6s infinite alternate;
-}
-
-@keyframes blink{
-  from{transform:scale(1)}
-  to{transform:scale(1.2)}
-}
-
-.players{
-  display:flex;
-  justify-content:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.player{
-  background:#ffffff20;
-  border:1px solid #ffffff45;
-  padding:9px 12px;
-  border-radius:12px;
-}
-
-.active{
-  outline:3px solid #ffdf76;
-  background:#ffffff35;
-}
-
+.info{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.info span{background:#0004;padding:9px 13px;border-radius:12px}
+button{font-family:inherit;cursor:pointer}
 #dice{
-  font-size:55px;
-  margin:8px;
-  filter:drop-shadow(0 4px 5px #0006);
+ width:75px;height:75px;border:0;border-radius:18px;
+ background:linear-gradient(145deg,#fff,#ddd);
+ color:#222;font-size:42px;font-weight:bold;
+ box-shadow:0 5px 0 #999;margin:8px;
 }
-
-#status{
-  color:#ffe28b;
-  min-height:28px;
-  font-weight:bold;
-  font-size:16px;
+#dice:active{transform:translateY(4px);box-shadow:none}
+#dice:disabled{opacity:.5;cursor:not-allowed}
+#message{min-height:25px;color:#ffe28a;font-weight:bold}
+.board{
+ width:min(94vw,520px);aspect-ratio:1;margin:15px auto;
+ display:grid;grid-template-columns:repeat(15,1fr);
+ grid-template-rows:repeat(15,1fr);
+ background:#f5f0dc;border:5px solid #d5a83c;
+ border-radius:10px;overflow:hidden;gap:1px;
+ box-shadow:0 10px 25px #0008;
 }
-
-@media(max-width:380px){
-  body{padding:7px}
-  h1{font-size:26px}
-  .board{width:96vw;padding:4px}
+.cell{
+ position:relative;display:flex;align-items:center;
+ justify-content:center;background:#fffdf3;
+ border:1px solid #ddd6c4;min-width:0;min-height:0;
 }
+.redBase{background:#ef7777}
+.greenBase{background:#63c98a}
+.yellowBase{background:#f5d45d}
+.blueBase{background:#70a9ed}
+.baseInner{
+ width:75%;height:75%;background:#fff;
+ border:2px solid #ffffff;border-radius:15%;
+ display:grid;grid-template-columns:1fr 1fr;
+ place-items:center;gap:2px;padding:3px;
+}
+.track{background:#fff}
+.safe{background:#ffe5a0!important}
+.laneRed{background:#ed7777}
+.laneGreen{background:#62c98a}
+.laneYellow{background:#f5d45d}
+.laneBlue{background:#70a9ed}
+.center{
+ background:conic-gradient(#e94d4d 0 25%,#f3ce42 0 50%,#368ce0 0 75%,#35a866 0);
+}
+.token{
+ width:85%;height:85%;max-width:27px;max-height:27px;
+ border:2px solid #fff;border-radius:50%;
+ box-shadow:0 2px 5px #0008;z-index:3;
+}
+.token.red{background:radial-gradient(circle at 30% 25%,#ffb0b0,#d71935)}
+.token.green{background:radial-gradient(circle at 30% 25%,#c1ffd5,#078d48)}
+.token.yellow{background:radial-gradient(circle at 30% 25%,#fff3a6,#d99b00)}
+.token.blue{background:radial-gradient(circle at 30% 25%,#c4e5ff,#1261c7)}
+.token.selectable{outline:3px solid #ffe28a;cursor:pointer;animation:pulse .8s infinite alternate}
+@keyframes pulse{to{transform:scale(1.18)}}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.controls button,.newgame{
+ border:0;border-radius:12px;padding:12px 18px;
+ color:white;font-weight:bold;background:#d6a52e;
+}
+select{padding:10px;border-radius:10px;border:0}
+.players{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.player{padding:8px 12px;border-radius:10px;background:#0004}
+.active{outline:2px solid #ffe28a}
+footer{margin:18px;color:#c8e8d6;font-size:13px}
 </style>
 </head>
-
 <body>
 
-<h1>🎲 LUDO SYRIA 🇸🇾</h1>
-<p class="subtitle">أهلاً وسهلاً بكم في لعبة اللودو السورية</p>
+<h1>🇸🇾 LUDO SYRIA</h1>
+<div class="subtitle">لعبة اللودو السورية 🎲</div>
 
 <div class="panel">
-  <p>اختر عدد اللاعبين</p>
-  <select id="count">
-    <option value="2">لاعبان</option>
-    <option value="3">3 لاعبين</option>
-    <option value="4" selected>4 لاعبين</option>
+ <div class="info">
+  <span>🎮 عدد اللاعبين</span>
+  <select id="playerCount" onchange="newGame()">
+   <option value="2">لاعبان</option>
+   <option value="3">3 لاعبين</option>
+   <option value="4" selected>4 لاعبين</option>
   </select>
-  <br>
-  <button onclick="startGame()">🎮 ابدأ اللعبة</button>
+ </div>
+
+ <div class="info">
+  <span id="turn">دور الأحمر</span>
+  <span id="diceResult">🎲 -</span>
+ </div>
+
+ <button id="dice" onclick="rollDice()">🎲</button>
+ <div id="message">اضغط على النرد لبدء اللعب</div>
+
+ <div class="board" id="board"></div>
+
+ <div class="players" id="players"></div>
+ <div class="controls">
+  <button class="newgame" onclick="newGame()">🔄 لعبة جديدة</button>
+ </div>
 </div>
 
-<div class="panel">
-  <div class="players" id="players"></div>
-  <div id="dice">🎲</div>
-  <button id="roll" onclick="rollDice()" disabled>ارمِ النرد</button>
-  <div id="status">ابدأ لعبة جديدة</div>
-</div>
-
-<div class="board" id="board"></div>
-
-<p>❤️ LUDO SYRIA - 2026</p>
+<footer>© LUDO SYRIA 🇸🇾</footer>
 
 <script>
-const path=[
+const colors=["red","green","yellow","blue"];
+const names=["الأحمر","الأخضر","الأصفر","الأزرق"];
+const starts=[0,13,26,39];
+
+const track=[
 [6,1],[6,2],[6,3],[6,4],[6,5],
 [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
-[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],
+[0,7],[0,8],
+[1,8],[2,8],[3,8],[4,8],[5,8],
 [6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
-[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],
-[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
-[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],
+[7,14],[8,14],
+[8,13],[8,12],[8,11],[8,10],[8,9],
+[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
+[14,7],[14,6],
+[13,6],[12,6],[11,6],[10,6],[9,6],
 [8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
 [7,0],[6,0]
 ];
 
-const safeSquares=new Set([0,8,13,21,26,34,39,47]);
+const lanes=[
+ [[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],
+ [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],
+ [[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]],
+ [[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]]
+];
 
-const colors={
-  red:{
-    name:"🔴 الأحمر",
-    start:0,
-    home:[[2,2],[2,4],[4,2],[4,4]],
-    lane:[[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]]
-  },
-  blue:{
-    name:"🔵 الأزرق",
-    start:13,
-    home:[[2,10],[2,12],[4,10],[4,12]],
-    lane:[[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]]
-  },
-  yellow:{
-    name:"🟡 الأصفر",
-    start:26,
-    home:[[10,10],[10,12],[12,10],[12,12]],
-    lane:[[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]]
-  },
-  green:{
-    name:"🟢 الأخضر",
-    start:39,
-    home:[[10,2],[10,4],[12,2],[12,4]],
-    lane:[[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]
-  }
-};
+const bases=[
+ [[1,1],[1,4],[4,1],[4,4]],
+ [[1,10],[1,13],[4,10],[4,13]],
+ [[10,10],[10,13],[13,10],[13,13]],
+ [[10,1],[10,4],[13,1],[13,4]]
+];
+
+const safeSquares=[0,8,13,21,26,34,39,47];
 
 let players=[];
-let turn=0;
+let current=0;
 let dice=0;
 let waiting=false;
-let finished=false;
+let count=4;
+
+function key(r,c){return r+"-"+c}
 
 function buildBoard(){
-  const board=document.getElementById("board");
-  board.innerHTML="";
+ const board=document.getElementById("board");
+ board.innerHTML="";
+ let cells={};
 
-  for(let r=0;r<15;r++){
-    for(let c=0;c<15;c++){
-      const el=document.createElement("div");
-      el.className="cell";
-      el.id="c"+r+"-"+c;
+ for(let r=0;r<15;r++){
+  for(let c=0;c<15;c++){
+   let cell=document.createElement("div");
+   cell.className="cell";
+   cell.id="cell-"+key(r,c);
 
-      if(r<6&&c<6)el.classList.add("redbg");
-      if(r<6&&c>8)el.classList.add("bluebg");
-      if(r>8&&c<6)el.classList.add("greenbg");
-      if(r>8&&c>8)el.classList.add("yellowbg");
+   if(r<6&&c<6)cell.classList.add("redBase");
+   if(r<6&&c>8)cell.classList.add("greenBase");
+   if(r>8&&c>8)cell.classList.add("yellowBase");
+   if(r>8&&c<6)cell.classList.add("blueBase");
 
-      if(r>=6&&r<=8&&c>=6&&c<=8){
-        el.classList.add("center");
-      }
-
-      board.appendChild(el);
-    }
+   board.appendChild(cell);
+   cells[key(r,c)]=cell;
   }
+ }
 
-  path.forEach(([r,c])=>{
-    document.getElementById("c"+r+"-"+c).style.background="#fff";
+ bases.forEach((base,p)=>{
+  base.forEach(([r,c])=>{
+   let cell=cells[key(r,c)];
+   let inner=document.createElement("div");
+   inner.className="baseInner";
+   cell.appendChild(inner);
   });
+ });
 
-  Object.values(colors).forEach(p=>{
-    p.lane.forEach(([r,c])=>{
-      document.getElementById("c"+r+"-"+c).style.background="#ddd";
-    });
+ track.forEach(([r,c],i)=>{
+  let cell=cells[key(r,c)];
+  cell.classList.add("track");
+  if(safeSquares.includes(i))cell.classList.add("safe");
+ });
+
+ lanes.forEach((lane,p)=>{
+  lane.forEach(([r,c])=>{
+   cells[key(r,c)].classList.add("lane"+capitalize(colors[p]));
   });
+ });
 
-  safeSquares.forEach(index=>{
-    const [r,c]=path[index];
-    const cell=document.getElementById("c"+r+"-"+c);
-    cell.classList.add("safe-cell");
-
-    const star=document.createElement("span");
-    star.className="star-icon";
-    star.textContent="⭐";
-    cell.appendChild(star);
-  });
+ cells["7-7"].classList.add("center");
 }
 
-function startGame(){
-  const n=Number(document.getElementById("count").value);
+function capitalize(s){return s[0].toUpperCase()+s.slice(1)}
 
-  const ids=n===2
-    ?["red","yellow"]
-    :n===3
-      ?["red","blue","yellow"]
-      :["red","blue","yellow","green"];
+function newGame(){
+ count=Number(document.getElementById("playerCount").value);
+ players=colors.map((color,p)=>({
+  color,
+  tokens:Array(4).fill(-1)
+ })).slice(0,count);
 
-  players=ids.map(id=>({
-    id,
-    pieces:[-1,-1,-1,-1]
-  }));
-
-  turn=0;
-  dice=0;
-  waiting=false;
-  finished=false;
-
-  document.getElementById("dice").textContent="🎲";
-  document.getElementById("roll").disabled=false;
-
-  buildBoard();
-  draw();
-  message("حان دور "+colors[players[0].id].name);
+ current=0;
+ dice=0;
+ waiting=false;
+ buildBoard();
+ draw();
+ message("اضغط على النرد لبدء اللعب");
+ document.getElementById("diceResult").textContent="🎲 -";
+ document.getElementById("dice").disabled=false;
 }
 
 function message(t){
-  document.getElementById("status").textContent=t;
+ document.getElementById("message").textContent=t;
+}
+
+function position(p,t){
+ let progress=players[p].tokens[t];
+
+ if(progress===-1){
+  return bases[p][t];
+ }
+
+ if(progress<=50){
+  return track[(starts[p]+progress)%52];
+ }
+
+ return lanes[p][progress-51];
 }
 
 function draw(){
-  document.querySelectorAll(".token").forEach(x=>x.remove());
+ document.querySelectorAll(".token").forEach(e=>e.remove());
 
-  document.getElementById("players").innerHTML=
-    players.map((p,i)=>
-      `<div class="player ${i===turn?'active':''}">
-      ${colors[p.id].name}
-      ${p.pieces.filter(x=>x===57).length}/4
-      </div>`
-    ).join("");
+ players.forEach((player,p)=>{
+  player.tokens.forEach((progress,t)=>{
+   let [r,c]=position(p,t);
+   let cell=document.getElementById("cell-"+key(r,c));
 
-  players.forEach(p=>{
-    p.pieces.forEach((pos,i)=>{
-      let spot;
+   let token=document.createElement("button");
+   token.className="token "+player.color;
+   token.title=names[p]+" - حجر "+(t+1);
 
-      if(pos===-1){
-        spot=colors[p.id].home[i];
-      }else if(pos===57){
-        spot=[7,7];
-      }else if(pos>=51){
-        spot=colors[p.id].lane[pos-51];
-      }else{
-        spot=path[(colors[p.id].start+pos)%52];
-      }
+   let canMove=waiting&&p===current&&
+    (progress===-1?dice===6:progress+dice<=56);
 
-      const cell=document.getElementById("c"+spot[0]+"-"+spot[1]);
+   if(canMove)token.classList.add("selectable");
+   token.onclick=()=>moveToken(p,t);
 
-      const b=document.createElement("button");
-      b.className="token "+p.id;
-      b.textContent=i+1;
+   if(progress===56)token.style.border="3px solid gold";
 
-      if(p===players[turn]&&waiting&&
-        (pos===-1?dice===6:pos+dice<=57)){
-        b.classList.add("movable");
-        b.onclick=()=>move(i);
-      }else{
-        b.disabled=true;
-      }
-
-      cell.appendChild(b);
-    });
+   cell.appendChild(token);
   });
+ });
+
+ document.getElementById("turn").textContent="دور "+names[current];
+ document.getElementById("players").innerHTML=players.map((p,i)=>
+  `<div class="player ${i===current?"active":""}">
+  ${names[i]}: ${p.tokens.filter(x=>x===56).length}/4 🏆
+  </div>`
+ ).join("");
 }
 
 function rollDice(){
-  if(!players.length||waiting||finished)return;
+ if(waiting)return;
 
-  dice=Math.floor(Math.random()*6)+1;
+ dice=Math.floor(Math.random()*6)+1;
+ document.getElementById("diceResult").textContent="🎲 "+dice;
 
-  document.getElementById("dice").textContent=
-    ["","⚀","⚁","⚂","⚃","⚄","⚅"][dice];
+ waiting=true;
 
-  waiting=true;
-  document.getElementById("roll").disabled=true;
+ let possible=players[current].tokens.some(progress=>
+  progress===-1?dice===6:progress!==56&&progress+dice<=56
+ );
 
-  const possible=players[turn].pieces.some(x=>
-    x===-1?dice===6:x+dice<=57
-  );
-
-  if(!possible){
-    message("لا توجد حركة ممكنة");
-    setTimeout(nextTurn,900);
-  }else{
-    message("اضغط على الحجر المضيء لتحريكه");
-  }
-
+ if(!possible){
+  message("لا توجد حركة ممكنة");
+  waiting=false;
+  if(dice!==6)nextTurn();
+  else message("طلعت 6! ارمي مرة ثانية");
   draw();
+  return;
+ }
+
+ message("اختر الحجر الذي تريد تحريكه");
+ document.getElementById("dice").disabled=true;
+ draw();
 }
 
-function move(i){
-  if(!waiting||finished)return;
+function moveToken(p,t){
+ if(!waiting||p!==current)return;
 
-  const p=players[turn];
-  const old=p.pieces[i];
+ let progress=players[p].tokens[t];
 
-  if(old===-1&&dice!==6)return;
+ if(progress===-1){
+  if(dice!==6)return;
+  players[p].tokens[t]=0;
+ }else{
+  if(progress+dice>56)return;
+  players[p].tokens[t]+=dice;
+ }
 
-  p.pieces[i]=old===-1?0:old+dice;
+ let newProgress=players[p].tokens[t];
 
-  const pos=p.pieces[i];
+ if(newProgress<=50){
+  let global=(starts[p]+newProgress)%52;
 
-  if(pos<51){
-    const g=(colors[p.id].start+pos)%52;
+  if(!safeSquares.includes(global)){
+   players.forEach((opponent,op)=>{
+    if(op===p)return;
 
-    if(!safeSquares.has(g)){
-      players.filter(x=>x!==p).forEach(enemy=>{
-        enemy.pieces.forEach((v,j)=>{
-          if(v>=0&&v<51&&
-            (colors[enemy.id].start+v)%52===g){
-            enemy.pieces[j]=-1;
-          }
-        });
-      });
-    }
+    opponent.tokens.forEach((value,index)=>{
+     if(value>=0&&value<=50){
+      let otherGlobal=(starts[op]+value)%52;
+      if(otherGlobal===global){
+       opponent.tokens[index]=-1;
+      }
+     }
+    });
+   });
   }
+ }
 
-  waiting=false;
+ waiting=false;
+ document.getElementById("dice").disabled=false;
 
-  if(p.pieces.every(x=>x===57)){
-    finished=true;
-    message("🏆 مبروك! "+colors[p.id].name+" فاز!");
-    document.getElementById("roll").disabled=true;
-  }else if(dice===6){
-    message("🎉 حصلت على 6! العب مرة أخرى");
-    document.getElementById("roll").disabled=false;
-  }else{
-    nextTurn();
-  }
-
+ if(players[p].tokens.every(x=>x===56)){
   draw();
+  message("🏆 مبروك! "+names[p]+" فاز باللعبة!");
+  document.getElementById("dice").disabled=true;
+  return;
+ }
+
+ if(dice!==6)nextTurn();
+ else message("رائع! حصلت على 6، ارمي مرة ثانية");
+
+ draw();
 }
 
 function nextTurn(){
-  waiting=false;
-  turn=(turn+1)%players.length;
-  document.getElementById("roll").disabled=false;
-  message("حان دور "+colors[players[turn].id].name);
-  draw();
+ current=(current+1)%count;
+ message("دور "+names[current]+" - اضغط النرد");
+ document.getElementById("dice").disabled=false;
+ draw();
 }
 
-buildBoard();
+newGame();
 </script>
-
 </body>
 </html>
