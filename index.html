@@ -249,8 +249,19 @@ async function updateOnline(change){
 
 async function rollDice(){
  if(!state||!myTurn()||state.dice!==0||busy)return;
+
+ if(mode==="computer"&&state.turn===0){
+  const value=Math.floor(Math.random()*6)+1;
+  sound(500);
+  state.dice=value;
+  state.message="ظهرت "+value+" 🎲 – اختر حجراً";
+  render();
+  return;
+ }
+
  const value=Math.floor(Math.random()*6)+1;
  sound(500);
+
  if(mode==="online"){
   await updateOnline(game=>{
    game.dice=value;
@@ -258,12 +269,10 @@ async function rollDice(){
   });
  }else{
   state.dice=value;
-  state.message="ظهرت "+value+" 🎲 – اختر حجراً";
+  state.message="ظهرت "+value+" 🎲";
   render();
-  if(mode==="computer"&&state.turn===1){
-   setTimeout(computerMove,700);
-  }
  }
+}
 }
 
 async function moveToken(p,t){
