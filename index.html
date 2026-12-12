@@ -1,63 +1,207 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ludo سوريا</title>
+<title>LUDO SYRIA 🇸🇾</title>
 <style>
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:linear-gradient(135deg,#092d25,#145b42);
-  color:white;
-  text-align:center;
+*{box-sizing:border-box}
+body{
+margin:0;padding:12px;text-align:center;color:white;
+font-family:Arial;background:linear-gradient(135deg,#092d25,#176044)
 }
-header {padding:35px 10px;}
-h1 {font-size:38px;color:#ffd45c;}
-p {font-size:18px;}
-button {
-  display:block;
-  width:85%;
-  max-width:320px;
-  margin:18px auto;
-  padding:17px;
-  border:0;
-  border-radius:15px;
-  font-size:20px;
-  font-weight:bold;
-  background:#ffd45c;
-  color:#18372d;
+h1{color:#ffd45c;font-size:30px}
+.panel{background:#ffffff18;padding:14px;border-radius:15px;margin:12px auto;max-width:500px}
+button,select{border:0;border-radius:12px;padding:12px;font-size:16px;font-weight:bold}
+button{background:#ffd45c;color:#18372d;cursor:pointer;margin:5px}
+.board{
+width:min(94vw,450px);aspect-ratio:1;margin:15px auto;
+display:grid;grid-template-columns:repeat(15,1fr);
+grid-template-rows:repeat(15,1fr);gap:1px;
+background:#aaa;padding:3px;border-radius:10px
 }
-.board {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:5px;
-  max-width:330px;
-  margin:25px auto;
-  background:white;
-  padding:7px;
-  border-radius:12px;
+.cell{background:#f5f5f5;display:flex;align-items:center;justify-content:center;position:relative}
+.redbg{background:#e74c3c}
+.bluebg{background:#3498db}
+.greenbg{background:#2ecc71}
+.yellowbg{background:#f1c40f}
+.center{background:linear-gradient(135deg,#e74c3c 25%,#3498db 25% 50%,#f1c40f 50% 75%,#2ecc71 75%)}
+.token{
+width:85%;height:85%;max-width:22px;max-height:22px;
+border-radius:50%;border:2px solid white;color:white;
+font-size:10px;padding:0;margin:0
 }
-.cell {aspect-ratio:1;background:#eee;border-radius:5px;}
-.red {background:#e74c3c;}
-.blue {background:#3498db;}
-.green {background:#2ecc71;}
-.yellow {background:#f1c40f;}
+.red{background:#b71c1c}
+.blue{background:#0d47a1}
+.green{background:#1b5e20}
+.yellow{background:#a87900}
+.movable{outline:3px solid black;animation:blink .6s infinite alternate}
+@keyframes blink{to{transform:scale(1.2)}}
+.players{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.player{background:#ffffff25;padding:8px;border-radius:9px}
+.active{outline:3px solid #ffd45c}
+#dice{font-size:45px}
+#status{color:#ffe28b;min-height:26px}
 </style>
 </head>
 <body>
-<header>
-<h1>🎲 LUDO سوريا 🇸🇾</h1>
-<p>أهلاً وسهلاً في لعبة اللودو السورية</p>
-</header>
-<button onclick="alert('قريباً: اللعب السريع')">🎮 لعب سريع</button>
-<button onclick="alert('قريباً: اللعب مع الأصدقاء')">👥 العب مع الأصدقاء</button>
-<button onclick="alert('قريباً: اللعب أونلاين')">🌐 لعب أونلاين</button>
-<div class="board">
-<div class="cell red"></div><div class="cell"></div><div class="cell blue"></div>
-<div class="cell"></div><div class="cell yellow"></div><div class="cell"></div>
-<div class="cell green"></div><div class="cell"></div><div class="cell blue"></div>
+
+<h1>🎲 LUDO SYRIA 🇸🇾</h1>
+<p>أهلاً وسهلاً بكم في لعبة اللودو السورية</p>
+
+<div class="panel">
+<p>اختر عدد اللاعبين</p>
+<select id="count">
+<option value="2">لاعبان</option>
+<option value="3">3 لاعبين</option>
+<option value="4" selected>4 لاعبين</option>
+</select>
+<br>
+<button onclick="startGame()">🎮 ابدأ اللعبة</button>
 </div>
-<p>قريباً نلتقي في أجمل مباريات اللودو ❤️</p>
+
+<div class="panel">
+<div class="players" id="players"></div>
+<div id="dice">🎲</div>
+<button id="roll" onclick="rollDice()">ارمِ النرد</button>
+<div id="status">ابدأ لعبة جديدة</div>
+</div>
+
+<div class="board" id="board"></div>
+<p>❤️ LUDO SYRIA - 2026</p>
+
+<script>
+const path=[
+[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
+[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
+[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
+[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
+[7,0],[6,0]
+];
+
+const colors={
+red:{name:"الأحمر",start:0,home:[[2,2],[2,4],[4,2],[4,4]],lane:[[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]]},
+blue:{name:"الأزرق",start:13,home:[[2,10],[2,12],[4,10],[4,12]],lane:[[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]]},
+yellow:{name:"الأصفر",start:26,home:[[10,10],[10,12],[12,10],[12,12]],lane:[[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]]},
+green:{name:"الأخضر",start:39,home:[[10,2],[10,4],[12,2],[12,4]],lane:[[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]}
+};
+
+let players=[],turn=0,dice=0,waiting=false,finished=false;
+
+function buildBoard(){
+let board=document.getElementById("board");
+board.innerHTML="";
+for(let r=0;r<15;r++){
+for(let c=0;c<15;c++){
+let el=document.createElement("div");
+el.className="cell";
+el.id="c"+r+"-"+c;
+if(r<6&&c<6)el.classList.add("redbg");
+if(r<6&&c>8)el.classList.add("bluebg");
+if(r>8&&c<6)el.classList.add("greenbg");
+if(r>8&&c>8)el.classList.add("yellowbg");
+if(r>=6&&r<=8&&c>=6&&c<=8)el.classList.add("center");
+board.appendChild(el);
+}
+}
+path.forEach(([r,c])=>document.getElementById("c"+r+"-"+c).style.background="#fff");
+Object.values(colors).forEach(p=>p.lane.forEach(([r,c])=>{
+document.getElementById("c"+r+"-"+c).style.background="#ddd";
+}));
+}
+
+function startGame(){
+let n=+document.getElementById("count").value;
+let ids=n===2?["red","yellow"]:n===3?["red","blue","yellow"]:["red","blue","yellow","green"];
+players=ids.map(id=>({id,pieces:[-1,-1,-1,-1]}));
+turn=0;dice=0;waiting=false;finished=false;
+document.getElementById("dice").textContent="🎲";
+document.getElementById("roll").disabled=false;
+buildBoard();draw();
+message("حان دور "+colors[players[0].id].name);
+}
+
+function message(t){document.getElementById("status").textContent=t;}
+
+function draw(){
+document.querySelectorAll(".token").forEach(x=>x.remove());
+document.getElementById("players").innerHTML=players.map((p,i)=>
+`<div class="player ${i===turn?'active':''}">${colors[p.id].name} ${p.pieces.filter(x=>x===57).length}/4</div>`).join("");
+
+players.forEach(p=>p.pieces.forEach((pos,i)=>{
+let spot=pos===-1?colors[p.id].home[i]:
+pos===57?[7,7]:
+pos>=51?colors[p.id].lane[pos-51]:
+path[(colors[p.id].start+pos)%52];
+let cell=document.getElementById("c"+spot[0]+"-"+spot[1]);
+let b=document.createElement("button");
+b.className="token "+p.id;
+b.textContent=i+1;
+if(p===players[turn]&&waiting&&(pos===-1?dice===6:pos+dice<=57)){
+b.classList.add("movable");
+b.onclick=()=>move(i);
+}else b.disabled=true;
+cell.appendChild(b);
+}));
+}
+
+function rollDice(){
+if(!players.length||waiting||finished)return;
+dice=Math.floor(Math.random()*6)+1;
+document.getElementById("dice").textContent=["","⚀","⚁","⚂","⚃","⚄","⚅"][dice];
+waiting=true;
+document.getElementById("roll").disabled=true;
+let possible=players[turn].pieces.some(x=>x===-1?dice===6:x+dice<=57);
+if(!possible){
+message("لا توجد حركة ممكنة");
+setTimeout(nextTurn,900);
+}else{
+message("اضغط على الحجر المضيء لتحريكه");
+}
+draw();
+}
+
+function move(i){
+if(!waiting||finished)return;
+let p=players[turn],old=p.pieces[i];
+if(old===-1&&dice!==6)return;
+p.pieces[i]=old===-1?0:old+dice;
+let pos=p.pieces[i];
+
+if(pos<51){
+let g=(colors[p.id].start+pos)%52;
+let safe=[0,8,13,21,26,34,39,47];
+if(!safe.includes(g)){
+players.filter(x=>x!==p).forEach(enemy=>{
+enemy.pieces.forEach((v,j)=>{
+if(v>=0&&v<51&&(colors[enemy.id].start+v)%52===g)
+enemy.pieces[j]=-1;
+});
+});
+}
+}
+waiting=false;
+if(p.pieces.every(x=>x===57)){
+finished=true;
+message("🏆 مبروك! "+colors[p.id].name+" فاز!");
+document.getElementById("roll").disabled=true;
+}else if(dice===6){
+message("🎉 حصلت على 6! العب مرة أخرى");
+document.getElementById("roll").disabled=false;
+}else nextTurn();
+draw();
+}
+
+function nextTurn(){
+waiting=false;
+turn=(turn+1)%players.length;
+document.getElementById("roll").disabled=false;
+message("حان دور "+colors[players[turn].id].name);
+draw();
+}
+
+buildBoard();
+</script>
 </body>
 </html>
