@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ludo سوريا</title>
+<style>
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#092d25,#145b42);
+  color:white;
+  text-align:center;
+}
+header {padding:35px 10px;}
+h1 {font-size:38px;color:#ffd45c;}
+p {font-size:18px;}
+button {
+  display:block;
+  width:85%;
+  max-width:320px;
+  margin:18px auto;
+  padding:17px;
+  border:0;
+  border-radius:15px;
+  font-size:20px;
+  font-weight:bold;
+  background:#ffd45c;
+  color:#18372d;
+}
+.board {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5px;
+  max-width:330px;
+  margin:25px auto;
+  background:white;
+  padding:7px;
+  border-radius:12px;
+}
+.cell {aspect-ratio:1;background:#eee;border-radius:5px;}
+.red {background:#e74c3c;}
+.blue {background:#3498db;}
+.green {background:#2ecc71;}
+.yellow {background:#f1c40f;}
+</style>
+</head>
+<body>
+<header>
+<h1>🎲 LUDO سوريا 🇸🇾</h1>
+<p>أهلاً وسهلاً في لعبة اللودو السورية</p>
+</header>
+<button onclick="alert('قريباً: اللعب السريع')">🎮 لعب سريع</button>
+<button onclick="alert('قريباً: اللعب مع الأصدقاء')">👥 العب مع الأصدقاء</button>
+<button onclick="alert('قريباً: اللعب أونلاين')">🌐 لعب أونلاين</button>
+<div class="board">
+<div class="cell red"></div><div class="cell"></div><div class="cell blue"></div>
+<div class="cell"></div><div class="cell yellow"></div><div class="cell"></div>
+<div class="cell green"></div><div class="cell"></div><div class="cell blue"></div>
+</div>
+<p>قريباً نلتقي في أجمل مباريات اللودو ❤️</p>
+</body>
+</html>
