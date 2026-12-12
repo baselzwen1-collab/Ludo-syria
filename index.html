@@ -9,25 +9,50 @@
 *{box-sizing:border-box}
 body{
 margin:0;padding:12px;text-align:center;color:white;
-font-family:Arial;background:linear-gradient(135deg,#092d25,#176044)
+font-family:Arial;
+background:linear-gradient(135deg,#092d25,#176044)
 }
 h1{color:#ffd45c;font-size:30px}
-.panel{background:#ffffff18;padding:14px;border-radius:15px;margin:12px auto;max-width:500px}
-button,select{border:0;border-radius:12px;padding:12px;font-size:16px;font-weight:bold}
+.panel{
+background:#ffffff18;padding:14px;border-radius:15px;
+margin:12px auto;max-width:500px
+}
+button,select{
+border:0;border-radius:12px;padding:12px;
+font-size:16px;font-weight:bold
+}
 button{background:#ffd45c;color:#18372d;cursor:pointer;margin:5px}
+button:disabled{opacity:.7;cursor:default}
 .board{
 width:min(94vw,450px);aspect-ratio:1;margin:15px auto;
 display:grid;grid-template-columns:repeat(15,1fr);
 grid-template-rows:repeat(15,1fr);gap:1px;
 background:#aaa;padding:3px;border-radius:10px
 }
-.cell{background:#f5f5f5;display:flex;align-items:center;justify-content:center;position:relative}
+.cell{
+background:#f5f5f5;display:flex;align-items:center;
+justify-content:center;position:relative;overflow:hidden
+}
 .redbg{background:#e74c3c}
 .bluebg{background:#3498db}
 .greenbg{background:#2ecc71}
 .yellowbg{background:#f1c40f}
-.center{background:linear-gradient(135deg,#e74c3c 25%,#3498db 25% 50%,#f1c40f 50% 75%,#2ecc71 75%)}
+.center{
+background:linear-gradient(135deg,#e74c3c 25%,#3498db 25% 50%,#f1c40f 50% 75%,#2ecc71 75%)
+}
+.star{
+background:#ffd700 !important;
+box-shadow:inset 0 0 0 2px #b8860b;
+}
+.star::after{
+content:"⭐";
+position:absolute;
+top:1px;right:1px;
+font-size:clamp(7px,1.8vw,12px);
+z-index:0;pointer-events:none
+}
 .token{
+position:relative;z-index:1;
 width:85%;height:85%;max-width:22px;max-height:22px;
 border-radius:50%;border:2px solid white;color:white;
 font-size:10px;padding:0;margin:0
@@ -36,9 +61,14 @@ font-size:10px;padding:0;margin:0
 .blue{background:#0d47a1}
 .green{background:#1b5e20}
 .yellow{background:#a87900}
-.movable{outline:3px solid black;animation:blink .6s infinite alternate}
+.movable{
+outline:3px solid black;
+animation:blink .6s infinite alternate
+}
 @keyframes blink{to{transform:scale(1.2)}}
-.players{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.players{
+display:flex;justify-content:center;gap:7px;flex-wrap:wrap
+}
 .player{background:#ffffff25;padding:8px;border-radius:9px}
 .active{outline:3px solid #ffd45c}
 #dice{font-size:45px}
@@ -80,6 +110,9 @@ const path=[
 [7,0],[6,0]
 ];
 
+// الخانات الآمنة والنجوم
+const safeSquares=new Set([0,8,13,21,26,34,39,47]);
+
 const colors={
 red:{name:"الأحمر",start:0,home:[[2,2],[2,4],[4,2],[4,4]],lane:[[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]]},
 blue:{name:"الأزرق",start:13,home:[[2,10],[2,12],[4,10],[4,12]],lane:[[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]]},
@@ -92,67 +125,103 @@ let players=[],turn=0,dice=0,waiting=false,finished=false;
 function buildBoard(){
 let board=document.getElementById("board");
 board.innerHTML="";
+
 for(let r=0;r<15;r++){
 for(let c=0;c<15;c++){
 let el=document.createElement("div");
 el.className="cell";
 el.id="c"+r+"-"+c;
+
 if(r<6&&c<6)el.classList.add("redbg");
 if(r<6&&c>8)el.classList.add("bluebg");
 if(r>8&&c<6)el.classList.add("greenbg");
 if(r>8&&c>8)el.classList.add("yellowbg");
 if(r>=6&&r<=8&&c>=6&&c<=8)el.classList.add("center");
+
+// إظهار النجوم على الخانات الآمنة
+path.forEach((spot,index)=>{
+if(safeSquares.has(index)&&spot[0]===r&&spot[1]===c){
+el.classList.add("star");
+}
+});
+
 board.appendChild(el);
 }
 }
-path.forEach(([r,c])=>document.getElementById("c"+r+"-"+c).style.background="#fff");
-Object.values(colors).forEach(p=>p.lane.forEach(([r,c])=>{
+
+path.forEach(([r,c])=>{
+document.getElementById("c"+r+"-"+c).style.background="#fff";
+});
+
+Object.values(colors).forEach(p=>{
+p.lane.forEach(([r,c])=>{
 document.getElementById("c"+r+"-"+c).style.background="#ddd";
-}));
+});
+});
 }
 
 function startGame(){
 let n=+document.getElementById("count").value;
-let ids=n===2?["red","yellow"]:n===3?["red","blue","yellow"]:["red","blue","yellow","green"];
+let ids=n===2?["red","yellow"]:
+n===3?["red","blue","yellow"]:
+["red","blue","yellow","green"];
+
 players=ids.map(id=>({id,pieces:[-1,-1,-1,-1]}));
 turn=0;dice=0;waiting=false;finished=false;
+
 document.getElementById("dice").textContent="🎲";
 document.getElementById("roll").disabled=false;
-buildBoard();draw();
+
+buildBoard();
+draw();
 message("حان دور "+colors[players[0].id].name);
 }
 
-function message(t){document.getElementById("status").textContent=t;}
+function message(t){
+document.getElementById("status").textContent=t;
+}
 
 function draw(){
 document.querySelectorAll(".token").forEach(x=>x.remove());
+
 document.getElementById("players").innerHTML=players.map((p,i)=>
-`<div class="player ${i===turn?'active':''}">${colors[p.id].name} ${p.pieces.filter(x=>x===57).length}/4</div>`).join("");
+`<div class="player ${i===turn?'active':''}">${colors[p.id].name} ${p.pieces.filter(x=>x===57).length}/4</div>`
+).join("");
 
 players.forEach(p=>p.pieces.forEach((pos,i)=>{
 let spot=pos===-1?colors[p.id].home[i]:
 pos===57?[7,7]:
 pos>=51?colors[p.id].lane[pos-51]:
 path[(colors[p.id].start+pos)%52];
+
 let cell=document.getElementById("c"+spot[0]+"-"+spot[1]);
 let b=document.createElement("button");
+
 b.className="token "+p.id;
 b.textContent=i+1;
+
 if(p===players[turn]&&waiting&&(pos===-1?dice===6:pos+dice<=57)){
 b.classList.add("movable");
 b.onclick=()=>move(i);
-}else b.disabled=true;
+}else{
+b.disabled=true;
+}
+
 cell.appendChild(b);
 }));
 }
 
 function rollDice(){
 if(!players.length||waiting||finished)return;
+
 dice=Math.floor(Math.random()*6)+1;
 document.getElementById("dice").textContent=["","⚀","⚁","⚂","⚃","⚄","⚅"][dice];
+
 waiting=true;
 document.getElementById("roll").disabled=true;
+
 let possible=players[turn].pieces.some(x=>x===-1?dice===6:x+dice<=57);
+
 if(!possible){
 message("لا توجد حركة ممكنة");
 setTimeout(nextTurn,900);
@@ -164,24 +233,31 @@ draw();
 
 function move(i){
 if(!waiting||finished)return;
+
 let p=players[turn],old=p.pieces[i];
+
 if(old===-1&&dice!==6)return;
+
 p.pieces[i]=old===-1?0:old+dice;
 let pos=p.pieces[i];
 
+// فحص الحماية وأكل أحجار الخصم
 if(pos<51){
 let g=(colors[p.id].start+pos)%52;
-let safe=[0,8,13,21,26,34,39,47];
-if(!safe.includes(g)){
+
+if(!safeSquares.has(g)){
 players.filter(x=>x!==p).forEach(enemy=>{
 enemy.pieces.forEach((v,j)=>{
-if(v>=0&&v<51&&(colors[enemy.id].start+v)%52===g)
+if(v>=0&&v<51&&(colors[enemy.id].start+v)%52===g){
 enemy.pieces[j]=-1;
+}
 });
 });
 }
 }
+
 waiting=false;
+
 if(p.pieces.every(x=>x===57)){
 finished=true;
 message("🏆 مبروك! "+colors[p.id].name+" فاز!");
@@ -189,7 +265,10 @@ document.getElementById("roll").disabled=true;
 }else if(dice===6){
 message("🎉 حصلت على 6! العب مرة أخرى");
 document.getElementById("roll").disabled=false;
-}else nextTurn();
+}else{
+nextTurn();
+}
+
 draw();
 }
 
