@@ -132,7 +132,7 @@ function startLocal(){
 }
 
 function startComputer(){
- if(!uid)return alert("انتظر الاتصال بFirebase");
+ if(!uid)uid="local";
  mode="computer";
  roomCode=null;
  state=newState([name(),"الكمبيوتر"],[uid,"computer"]);
